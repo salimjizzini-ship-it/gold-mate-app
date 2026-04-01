@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Gold Mate",
+    "slug": "gold-mate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0A0E1A",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.goldmate.app",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.goldmate.app",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a543f9b4-f773-4e6d-9792-39d5a2f7010c"
+      }
+    }
+  }
+}
