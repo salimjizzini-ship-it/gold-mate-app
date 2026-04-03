@@ -45,9 +45,19 @@ export interface TimeframeBias {
 
 // ─── Trade Signal ─────────────────────────────────────────────────────────────
 export type TradeSignal = 'STRONG BUY' | 'BUY' | 'WAIT' | 'SELL' | 'STRONG SELL';
+export type Timeframe = '1m' | '5m' | '30m' | '60m';
 
 // ─── Full Gold Signal ─────────────────────────────────────────────────────────
 export interface GoldSignal {
+  timeframe: Timeframe;
+  tradeSignal: TradeSignal;
+  certainty: number;
+  entryPrice: number;
+  stopLoss: number;
+  takeProfit: number;
+  riskReward: string;
+  entryReason: string;
+  invalidationLevel: number;
   overallScore: number;
   biases: {
     '4h': TimeframeBias;
@@ -59,7 +69,6 @@ export interface GoldSignal {
     base: number;
     bear: number;
   };
-  tradeSignal: TradeSignal;
   signalStrength: number;
   conditionalBias: string;
   keySupport: [number, number];
@@ -76,10 +85,77 @@ export interface GoldSignalResponse {
   tagScores: TagScore[];
   signal: GoldSignal;
   articles: GoldNewsArticle[];
+  timeframe: Timeframe;
   generatedAt: string;
 }
 
 // ─── News Response ────────────────────────────────────────────────────────────
 export interface GoldNewsResponse {
   articles: GoldNewsArticle[];
+}
+
+// ─── Scalping ─────────────────────────────────────────────────────────────────
+export type ScalpStrategyId =
+  | 'MOMENTUM'
+  | 'SUPPORT_RESISTANCE'
+  | 'RSI_MACD'
+  | 'VOLATILITY_ATR'
+  | 'VWAP';
+
+export interface ScalpStrategy {
+  id: ScalpStrategyId;
+  title: string;
+  signal: 'BUY' | 'SELL' | 'WAIT';
+  certainty: number;
+  entryPrice: number;
+  stopLoss: number;
+  takeProfit: number;
+  riskReward: string;
+  summary: string;
+  keyIndicatorValues: string;
+  invalidationLevel: number;
+}
+
+export interface ScalpAnalysis {
+  generatedAt: string;
+  strategies: ScalpStrategy[];
+  overallScalpBias: 'Bullish' | 'Bearish' | 'Neutral';
+  bestSetup: ScalpStrategyId;
+  disclaimer: string;
+}
+
+export interface ScalpIndicators {
+  atr: number;
+  momentum: number;
+  rsi: number;
+  macd: number;
+  vwap: number;
+  supports: number[];
+  resistances: number[];
+  rangePos: number;
+  ticksAvailable: number;
+  ema12: number;
+  ema26: number;
+  dayHigh: number;
+  dayLow: number;
+  dayOpen: number;
+  prevClose: number;
+  spread: number;
+}
+
+export interface ScalpCandle {
+  time: number;   // Unix timestamp seconds (Lightweight Charts format)
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+}
+
+export interface ScalpResponse {
+  price: GoldPrice;
+  indicators: ScalpIndicators;
+  analysis: ScalpAnalysis;
+  candles: ScalpCandle[];
+  ticksAvailable: number;
+  generatedAt: string;
 }
